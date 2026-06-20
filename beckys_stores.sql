@@ -1,0 +1,40 @@
+
+CREATE DATABASE IF NOT EXISTS beckys_stores CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE beckys_stores;
+
+CREATE TABLE IF NOT EXISTS newsletter
+(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    signed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS contact_messages
+ (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150),
+    email VARCHAR(255),
+    subject VARCHAR(255),
+    message TEXT,
+    sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS reviews 
+(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150),
+    item VARCHAR(255),
+    rating TINYINT,
+    review TEXT,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ambassadors
+   (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150),
+    email VARCHAR(255),
+    socials VARCHAR(255),
+    reason TEXT,
+    applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
